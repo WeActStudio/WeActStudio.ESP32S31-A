@@ -1,0 +1,130 @@
+Command: C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe D:\ESP\espressif\v6.1.1\esp-idf\tools/idf_monitor.py -p COM3 --target esp32s31 --force-color
+ESP-ROM:esp32s31-20251218
+Build:Dec 18 2025
+rst:0x17 (CHIP_USB_UART_RESET),boot:0x7f (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x2f808cb4
+Core1 Saved PC:0x2f005408
+SPI mode:DIO, clock div:1
+load:0x2f0740c0,len:0x1530
+load:0x2f06a2b0,len:0xc4c
+load:0x2f06cfb0,len:0x2fe8
+entry 0x2f06a2ba
+[0;32mI (205) boot: ESP-IDF v6.1.1-dirty 2nd stage bootloader[0m
+[0;32mI (206) boot: compile time Nov 26 2026 13:34:18[0m
+[0;32mI (208) boot: chip revision: v0.0[0m
+[0;32mI (208) boot.esp32s31: SPI Speed      : 80MHz[0m
+[0;32mI (210) boot.esp32s31: SPI Mode       : DIO[0m
+[0;32mI (214) boot.esp32s31: SPI Flash Size : 16MB[0m
+[0;32mI (218) boot: Partition Table:[0m
+[0;32mI (221) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (227) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (234) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (241) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (249) esp_image: segment 0: paddr=00010020 vaddr=40030020 size=0e900h ( 59648) map[0m
+[0;32mI (266) esp_image: segment 1: paddr=0001e928 vaddr=2f000000 size=016f0h (  5872) load[0m
+[0;32mI (270) esp_image: segment 2: paddr=00020020 vaddr=40000020 size=2b228h (176680) map[0m
+[0;32mI (301) esp_image: segment 3: paddr=0004b250 vaddr=2f0016f0 size=0aaa0h ( 43680) load[0m
+[0;32mI (311) esp_image: segment 4: paddr=00055cf8 vaddr=2f00c200 size=0220ch (  8716) load[0m
+[0;32mI (318) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (324) cpu_start: Multicore app[0m
+[0;32mI (333) cpu_start: GPIO 59 and 58 are used as console UART I/O pins[0m
+[0;32mI (334) cpu_start: Pro cpu start user code[0m
+[0;32mI (334) cpu_start: cpu freq: 320000000 Hz[0m
+[0;32mI (336) app_init: Application information:[0m
+[0;32mI (339) app_init: Project name:     test_demo[0m
+[0;32mI (344) app_init: App version:      1[0m
+[0;32mI (347) app_init: Compile time:     Nov 26 2026 13:32:00[0m
+[0;32mI (352) app_init: ELF file SHA256:  9cd93f39c...[0m
+[0;32mI (356) app_init: ESP-IDF:          v6.1.1-dirty[0m
+[0;32mI (361) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (364) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (368) efuse_init: Chip rev:         v0.0[0m
+[0;32mI (372) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (379) heap_init: At 2F00FEB0 len 0006B100 (428 KiB): RAM[0m
+[0;32mI (384) heap_init: At 2F07AFB0 len 000041C0 (16 KiB): RAM[0m
+[0;32mI (389) heap_init: At 2E000000 len 00007FE8 (31 KiB): RTCRAM[0m
+[0;32mI (395) spi_flash: detected chip: generic[0m
+[0;32mI (398) spi_flash: flash io: dio[0m
+[0;32mI (401) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (407) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (414) main_task: Started on CPU0[0m
+[0;32mI (414) main_task: Calling app_main()[0m
+[0;32mI (424) test_demo: 初始化 WS2812: GPIO42, 8 颗灯珠[0m
+[0;32mI (424) test_demo: ===== 开始自检 =====[0m
+[0;32mI (434) test_demo: 挂载 SD: 40 MHz, 4 位总线[0m
+[0;32mI (434) SD_HOST: src_freq_hz: 500000000[0m
+[0;32mI (474) test_demo: 挂载成功[0m
+Name: MCARD
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 250MB
+CSD: ver=2, sector_size=512, capacity=512000 read_bl_len=9
+SSR: bus_width=4
+[0;32mI (1224) test_demo: 写入 64 KB 完成，开始读回校验[0m
+[0;32mI (1244) test_demo: 读写校验通过[0m
+[0;32mI (1274) test_demo: >>> 自检通过, 灯带彩色流动[0m
+[0;32mI (1284) test_demo: ===== 自检结束, 按 IO43 可重测 =====[0m
+[0;32mI (7074) test_demo: 按键触发, 重新自检[0m
+[0;32mI (7074) test_demo: ===== 开始自检 =====[0m
+[0;32mI (7074) test_demo: 挂载 SD: 40 MHz, 4 位总线[0m
+[0;32mI (7074) SD_HOST: src_freq_hz: 500000000[0m
+[0;33mW (7074) gpio: conflict found for GPIO[23][0m
+[0;32mI (7124) test_demo: 挂载成功[0m
+Name: MCARD
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 250MB
+CSD: ver=2, sector_size=512, capacity=512000 read_bl_len=9
+SSR: bus_width=4
+[0;32mI (7884) test_demo: 写入 64 KB 完成，开始读回校验[0m
+[0;32mI (7904) test_demo: 读写校验通过[0m
+[0;32mI (7944) test_demo: >>> 自检通过, 灯带彩色流动[0m
+[0;32mI (7944) test_demo: ===== 自检结束, 按 IO43 可重测 =====[0m
+[0;32mI (8204) test_demo: 按键触发, 重新自检[0m
+[0;32mI (8204) test_demo: ===== 开始自检 =====[0m
+[0;32mI (8214) test_demo: 挂载 SD: 40 MHz, 4 位总线[0m
+[0;32mI (8214) SD_HOST: src_freq_hz: 500000000[0m
+[0;33mW (8214) gpio: conflict found for GPIO[23][0m
+[0;32mI (8254) test_demo: 挂载成功[0m
+Name: MCARD
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 250MB
+CSD: ver=2, sector_size=512, capacity=512000 read_bl_len=9
+SSR: bus_width=4
+[0;32mI (9004) test_demo: 写入 64 KB 完成，开始读回校验[0m
+[0;32mI (9034) test_demo: 读写校验通过[0m
+[0;32mI (9064) test_demo: >>> 自检通过, 灯带彩色流动[0m
+[0;32mI (9064) test_demo: ===== 自检结束, 按 IO43 可重测 =====[0m
+[0;32mI (9454) test_demo: 按键触发, 重新自检[0m
+[0;32mI (9454) test_demo: ===== 开始自检 =====[0m
+[0;32mI (9454) test_demo: 挂载 SD: 40 MHz, 4 位总线[0m
+[0;32mI (9464) SD_HOST: src_freq_hz: 500000000[0m
+[0;33mW (9464) gpio: conflict found for GPIO[23][0m
+[0;32mI (9504) test_demo: 挂载成功[0m
+Name: MCARD
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 250MB
+CSD: ver=2, sector_size=512, capacity=512000 read_bl_len=9
+SSR: bus_width=4
+[0;32mI (10264) test_demo: 写入 64 KB 完成，开始读回校验[0m
+[0;32mI (10284) test_demo: 读写校验通过[0m
+[0;32mI (10324) test_demo: >>> 自检通过, 灯带彩色流动[0m
+[0;32mI (10324) test_demo: ===== 自检结束, 按 IO43 可重测 =====[0m
+[0;32mI (11444) test_demo: 按键触发, 重新自检[0m
+[0;32mI (11444) test_demo: ===== 开始自检 =====[0m
+[0;32mI (11444) test_demo: 挂载 SD: 40 MHz, 4 位总线[0m
+[0;32mI (11454) SD_HOST: src_freq_hz: 500000000[0m
+[0;33mW (11454) gpio: conflict found for GPIO[23][0m
+[0;32mI (11494) test_demo: 挂载成功[0m
+Name: MCARD
+Type: SDHC
+Speed: 38.46 MHz (limit: 40.00 MHz)
+Size: 250MB
+CSD: ver=2, sector_size=512, capacity=512000 read_bl_len=9
+SSR: bus_width=4
+[0;32mI (12234) test_demo: 写入 64 KB 完成，开始读回校验[0m
+[0;32mI (12254) test_demo: 读写校验通过[0m
+[0;32mI (12294) test_demo: >>> 自检通过, 灯带彩色流动[0m
+[0;32mI (12294) test_demo: ===== 自检结束, 按 IO43 可重测 =====[0m

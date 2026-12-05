@@ -1,0 +1,8 @@
+Command: ninja all
+[1/4] C:\WINDOWS\system32\cmd.exe /C "cd /D G:\WeAct_Git\git_AiOld\WeActStudio.ESP32S31-A\Software\WS2812_TEST\build && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe D:/ESP/espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app G:/WeAct_Git/git_AiOld/WeActStudio.ESP32S31-A/Software/WS2812_TEST/build/partition_table/partition-table.bin G:/WeAct_Git/git_AiOld/WeActStudio.ESP32S31-A/Software/WS2812_TEST/build/ws2812_test.bin"
+ws2812_test.bin binary size 0x2ebf0 bytes. Smallest app partition is 0x100000 bytes. 0xd1410 bytes (82%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D G:\WeAct_Git\git_AiOld\WeActStudio.ESP32S31-A\Software\WS2812_TEST\build\bootloader && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe D:/ESP/espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x2000 G:/WeAct_Git/git_AiOld/WeActStudio.ESP32S31-A/Software/WS2812_TEST/build/bootloader/bootloader.bin"
+Bootloader binary size 0x51c0 bytes. 0xe40 bytes (15%) free.
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'

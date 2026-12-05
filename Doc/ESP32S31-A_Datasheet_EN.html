@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ESP32-S31-A Core Board Hardware Datasheet</title>
+<meta name="docx-page-size" content="A4">
+<style>
+:root{
+  --fs-h1: 17pt;
+  --fs-h2: 13pt;
+  --fs-h3: 12pt;
+  --fs-body: 12pt;
+  --fs-small: 10pt;
+  --fs-table: 10pt;
+  --fs-cover-title: 34pt;
+  --fs-cover-sub: 18pt;
+  --ff-heading: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+  --ff-body: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+  --ff-mono: "Consolas", "Courier New", monospace;
+  --fw-bold: 700;
+  --fw-normal: 400;
+  --color-primary: #111418;
+  --color-accent: #0B57D0;
+  --color-text: #1F2328;
+  --color-muted: #5B6470;
+  --color-border: #C9D1DC;
+  --color-bg-soft: #F4F6F9;
+  --color-callout-bg: #EEF3FB;
+  --color-head-bg: #111418;
+  --spacing-paragraph: 0.55em;
+  --spacing-section: 1.4em;
+  --page-content-width: 16.2cm;
+}
+
+@page{
+  size: A4;
+  margin: 2.1cm 2.2cm 2.0cm 2.2cm;
+  @bottom-center { content: counter(page); }
+}
+@page cover{
+  @bottom-center { content: none; }
+}
+section[role="cover"]{ page: cover; }
+
+body{
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+p{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  text-align: justify;
+  text-indent: 0;
+  margin-top: 0;
+  margin-bottom: var(--spacing-paragraph);
+  line-height: 1.6;
+}
+
+h1{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: 0;
+  margin-top: var(--spacing-section);
+  margin-bottom: 0.5em;
+  padding-bottom: 4pt;
+  border-bottom: 1.2pt solid var(--color-primary);
+  line-height: 1.35;
+}
+h2{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent);
+  text-align: left;
+  text-indent: 0;
+  margin-top: 1.1em;
+  margin-bottom: 0.4em;
+  line-height: 1.4;
+}
+h3{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: 0;
+  margin-top: 0.9em;
+  margin-bottom: 0.3em;
+}
+
+ul, ol{
+  margin-top: 0.2em;
+  margin-bottom: 0.6em;
+  padding-left: 1.6em;
+}
+li{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  text-align: left;
+  line-height: 1.55;
+  margin-bottom: 0.18em;
+}
+
+table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.4em;
+  margin-bottom: 0.9em;
+}
+table.keep{
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+caption{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  color: var(--color-muted);
+  text-align: left;
+  padding-bottom: 3pt;
+}
+thead th{
+  background-color: var(--color-head-bg);
+  color: #FFFFFF;
+  font-family: var(--ff-heading);
+  font-size: var(--fs-table);
+  font-weight: var(--fw-bold);
+  text-align: left;
+  padding: 4pt 6pt;
+  border: 0.5pt solid var(--color-head-bg);
+  line-height: 1.4;
+}
+tbody td{
+  font-family: var(--ff-body);
+  font-size: var(--fs-table);
+  color: var(--color-text);
+  text-align: left;
+  vertical-align: top;
+  padding: 3.5pt 6pt;
+  border: 0.5pt solid var(--color-border);
+  line-height: 1.45;
+}
+tbody tr:nth-child(even) td{
+  background-color: var(--color-bg-soft);
+}
+td.c, th.c{ text-align: center; }
+td.mono{
+  font-family: var(--ff-body);
+  font-size: var(--fs-table);
+  font-weight: 600;
+}
+
+/* Cover */
+.cover-kicker{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-align: left;
+  text-indent: 0;
+  letter-spacing: 2pt;
+  margin-top: 3.6cm;
+  margin-bottom: 0.2cm;
+}
+.cover-title{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-title);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: 0;
+  line-height: 1.2;
+  margin-bottom: 0.1cm;
+}
+.cover-sub{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-sub);
+  font-weight: var(--fw-normal);
+  color: var(--color-accent);
+  text-align: left;
+  text-indent: 0;
+  margin-bottom: 1.2cm;
+}
+.cover-meta td{
+  border: none;
+  border-top: 0.5pt solid var(--color-border);
+  background-color: #FFFFFF;
+  font-size: var(--fs-small);
+  padding: 5pt 4pt;
+}
+tbody.cover-meta tr td{
+  background-color: #FFFFFF;
+}
+.cover-meta td.k{
+  color: var(--color-muted);
+  width: 3.2cm;
+}
+.cover-note{
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-align: left;
+  text-indent: 0;
+  margin-top: 0.8cm;
+}
+
+/* Contents */
+.toc-title{
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  text-indent: 0;
+  margin-top: 0.6cm;
+  margin-bottom: 0.5cm;
+}
+.toc-list, .toc-list ol, .toc-list ul{
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+.toc-list > li{
+  font-family: var(--ff-heading);
+  font-size: 11pt;
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  margin-top: 5pt;
+}
+.toc-list > li > ol > li{
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  margin-left: 1.1em;
+  margin-top: 2pt;
+}
+.toc-list a{
+  color: inherit;
+  text-decoration: none;
+}
+
+.tbl-note{
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-align: left;
+  text-indent: 0;
+  margin-top: -0.5em;
+  margin-bottom: 0.9em;
+}
+.callout{
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  text-align: justify;
+  text-indent: 0;
+  border-left: 3pt solid var(--color-accent);
+  background: var(--color-callout-bg);
+  padding: 6pt 8pt;
+  margin-bottom: 0.8em;
+}
+figcaption p{
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-align: center;
+  text-indent: 0;
+  margin-top: 2pt;
+}
+figure p{ text-align: center; text-indent: 0; }
+.end-note{
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-align: left;
+  text-indent: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ============ Cover ============ -->
+<section role="cover">
+  <p class="cover-kicker">W E A C T &#160; S T U D I O &#160;&#183;&#160; C O R E &#160; B O A R D &#160; S E R I E S</p>
+  <p class="cover-title">ESP32-S31-A Core Board</p>
+  <p class="cover-sub">Hardware Datasheet</p>
+
+  <table class="cover-meta">
+    <tbody>
+      <tr><td class="k">Model</td><td>ESP32-S31-A</td></tr>
+      <tr><td class="k">MCU module</td><td>ESP32-S31-WROOM-3 (Espressif ESP32-S31, dual-core RISC-V, 320 MHz)</td></tr>
+      <tr><td class="k">Document type</td><td>Hardware Datasheet (English edition)</td></tr>
+      <tr><td class="k">Revision</td><td>Rev. 1.0</td></tr>
+      <tr><td class="k">Based on</td><td>Schematic SCH_ESP32S31-A.pdf (V1.0)</td></tr>
+      <tr><td class="k">Release date</td><td>2026-11-25</td></tr>
+    </tbody>
+  </table>
+
+  <p class="cover-note">Pin numbers, net names and component designators in this document are taken from the schematic above. For absolute maximum ratings and RF specifications of the chip and the module, refer to Espressif&#8217;s official datasheets.</p>
+</section>
+
+<!-- ============ Contents ============ -->
+<section role="cover">
+<nav class="doc-toc" aria-label="Table of contents">
+  <p class="toc-title">Contents</p>
+  <ol class="toc-list">
+    <li><a href="#section-1">1 Overview</a>
+      <ol>
+        <li><a href="#section-1-1">1.1 Introduction</a></li>
+        <li><a href="#section-1-2">1.2 Key Features</a></li>
+        <li><a href="#section-1-3">1.3 Typical Applications</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-2">2 Model and Ordering Information</a></li>
+    <li><a href="#section-3">3 System Architecture and Power Tree</a>
+      <ol>
+        <li><a href="#section-3-1">3.1 Functional Blocks</a></li>
+        <li><a href="#section-3-2">3.2 Power Tree</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-4">4 Pin Definitions</a>
+      <ol>
+        <li><a href="#section-4-1">4.1 Header H1 (2&#215;10, GPIO)</a></li>
+        <li><a href="#section-4-2">4.2 Header H2 (2&#215;15, GPIO and Power)</a></li>
+        <li><a href="#section-4-3">4.3 Header H3 (2&#215;3, UART Download)</a></li>
+        <li><a href="#section-4-4">4.4 Module U3 Pin Assignment</a></li>
+        <li><a href="#section-4-5">4.5 Signals Already in Use</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-5">5 Power System</a>
+      <ol>
+        <li><a href="#section-5-1">5.1 Supply Options</a></li>
+        <li><a href="#section-5-2">5.2 3.3 V Buck Converter</a></li>
+        <li><a href="#section-5-3">5.3 Decoupling and Power Indicator</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-6">6 On-board Peripherals</a>
+      <ol>
+        <li><a href="#section-6-1">6.1 USB Interfaces</a></li>
+        <li><a href="#section-6-2">6.2 microSD (TF) Card Interface</a></li>
+        <li><a href="#section-6-3">6.3 Buttons</a></li>
+        <li><a href="#section-6-4">6.4 RGB Indicator</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-7">7 Electrical Characteristics</a>
+      <ol>
+        <li><a href="#section-7-1">7.1 Operating Conditions and Limits</a></li>
+        <li><a href="#section-7-2">7.2 Power Characteristics</a></li>
+        <li><a href="#section-7-3">7.3 Interface Levels and Drive Capability</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-8">8 Mechanical Dimensions and Connector Layout</a></li>
+    <li><a href="#section-9">9 Usage</a>
+      <ol>
+        <li><a href="#section-9-1">9.1 Power-up and Reset</a></li>
+        <li><a href="#section-9-2">9.2 Firmware Download</a></li>
+        <li><a href="#section-9-3">9.3 Precautions</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-10">Appendix A References and Revision History</a></li>
+  </ol>
+</nav>
+</section>
+
+<!-- ============ Body ============ -->
+<section role="body" data-page-restart="1">
+
+<h1 id="section-1">1 Overview</h1>
+
+<h2 id="section-1-1">1.1 Introduction</h2>
+<p>The ESP32-S31-A is a core board from WeAct Studio built around the Espressif ESP32-S31-WROOM-3 module. The module carries the ESP32-S31 SoC, a dual-core 32-bit RISC-V device running at up to 320 MHz, with 2.4 GHz Wi-Fi 6, Bluetooth 5.4 (LE Audio and Classic BR/EDR) and IEEE 802.15.4 (Thread / Zigbee) radios, plus a Gigabit Ethernet MAC, USB OTG 2.0 High-Speed, a DVP camera interface and LCD interfaces.</p>
+<p>All functional pins of the module are brought out on a 2.54 mm grid as two GPIO headers (2&#215;10 and 2&#215;15) and one 2&#215;3 UART download header. The board also provides two USB Type-C receptacles (one USB OTG high-speed port and one USB-Serial/JTAG port), a microSD socket, a WS2812 RGB indicator, BOOT / RESET / KEY buttons, and a 5 V to 3.3 V 1.5 A synchronous buck converter. A single USB-C cable is enough to power, flash and debug the board, and the board can equally serve as a minimum-system module soldered onto a carrier board.</p>
+
+<figure>
+  <p><img src="G:/WeAct_Git/git_AiOld/WeActStudio.ESP32S31-A/Doc/images/board.png" alt="ESP32-S31-A core board, top view" width="300"></p>
+  <figcaption><p>Figure 1-1&#160;&#160;ESP32-S31-A core board, top view (PCB silkscreen V1.0)</p></figcaption>
+</figure>
+
+<h2 id="section-1-2">1.2 Key Features</h2>
+
+<h3>MCU and memory</h3>
+<ul>
+  <li><strong>Module</strong>: ESP32-S31-WROOM-3 with on-board PCB antenna, 22.0 &#215; 30.0 &#215; 3.5 mm, 99-pin package.</li>
+  <li><strong>Processor</strong>: dual-core 32-bit RISC-V at up to 320 MHz, with a ULP-RISC-V low-power coprocessor.</li>
+  <li><strong>On-chip memory</strong>: 320 KB ROM, 512 KB SRAM and 32 KB low-power SRAM; Quad SPI flash and Octal SPI PSRAM are integrated in the module.</li>
+  <li><strong>GPIO</strong>: 44 GPIO signals are available on the board &#8212; 42 on the H1/H2 headers, IO60 on test point T1, and IO61 on the H3 download header.</li>
+</ul>
+
+<h3>Wireless connectivity</h3>
+<ul>
+  <li><strong>Wi-Fi</strong>: 2.4 GHz, 1T1R, IEEE 802.11b/g/n/ax (Wi-Fi 6), 20/40 MHz bandwidth, OFDMA, MU-MIMO and TWT, up to 150 Mbps.</li>
+  <li><strong>Bluetooth</strong>: Bluetooth 5.4 (LE Audio, Bluetooth Mesh) and Bluetooth Classic (BR/EDR).</li>
+  <li><strong>IEEE 802.15.4</strong>: Thread 1.4 and Zigbee 3.0; Matter devices over both Wi-Fi and Thread.</li>
+  <li><strong>Wired</strong>: integrated Gigabit Ethernet MAC (external PHY required; no PHY or RJ45 on this board).</li>
+</ul>
+
+<h3>On-board resources</h3>
+<ul>
+  <li><strong>2 &#215; USB Type-C</strong> (16-pin receptacles): USB@HS uses the chip&#8217;s USB_DP/USB_DM for USB OTG 2.0 High-Speed; USB@FS uses USB1P1_DP/DN and is the USB-Serial/JTAG port, so firmware can be flashed and debugged without an external USB-to-UART bridge.</li>
+  <li><strong>microSD socket</strong> (TF-001B) on the module&#8217;s dedicated SDIO signals (SD_D0&#8211;SD_D3, SD_CLK, SD_CMD), 4-bit mode.</li>
+  <li><strong>WS2812 RGB LED</strong> (U4), data driven from IO42 through a Q1 level shifter.</li>
+  <li><strong>Buttons</strong>: BOOT (IO61), RESET (EN) and KEY (IO43).</li>
+  <li><strong>Power</strong>: USB VBUS is combined through Schottky diodes into +5 V and converted to 3.3 V by a synchronous buck converter (U5, 1.5 A); a red LED indicates power.</li>
+  <li><strong>Headers</strong>: H1 2&#215;10, H2 2&#215;15 and H3 2&#215;3, all on a 2.54 mm pitch.</li>
+</ul>
+
+<h2 id="section-1-3">1.3 Typical Applications</h2>
+<p>With concurrent Wi-Fi 6, Bluetooth and 802.15.4 operation and a rich multimedia peripheral set, the board suits smart-home hubs and gateways, HMI panels and video doorbells, Bluetooth audio devices, voice-interaction terminals, edge AI image and audio processing, industrial data acquisition and protocol bridging, and any embedded device that needs high-speed USB or 4-bit SDIO storage.</p>
+
+<h1 id="section-2">2 Model and Ordering Information</h1>
+<p>The board itself is model ESP32-S31-A; its flash and PSRAM capacity are determined by the module fitted. Table 2-1 lists the available ESP32-S31-WROOM-3 configurations &#8212; always confirm the actual configuration from the module shield marking.</p>
+
+<table class="keep">
+  <caption>Table 2-1&#160;&#160;Module options</caption>
+  <thead>
+    <tr><th style="width:38%">Module</th><th style="width:22%">Flash</th><th style="width:22%">PSRAM</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">ESP32-S31-WROOM-3-N8R16V</td><td>8 MB (Quad SPI)</td><td>16 MB (Octal SPI)</td><td>Entry configuration</td></tr>
+    <tr><td class="mono">ESP32-S31-WROOM-3-N16R16V</td><td>16 MB (Quad SPI)</td><td>16 MB (Octal SPI)</td><td>Standard configuration</td></tr>
+    <tr><td class="mono">ESP32-S31-WROOM-3-N32R16V</td><td>32 MB (Quad SPI)</td><td>16 MB (Octal SPI)</td><td>Large flash</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">Note: the modules use the ESP32-S31NRV16 / ESP32-S31NRV32 die, operate from &#8722;40 to 85 &#176;C, and measure 22.0 &#215; 30.0 &#215; 3.5 mm.</p>
+
+<h1 id="section-3">3 System Architecture and Power Tree</h1>
+
+<h2 id="section-3-1">3.1 Functional Blocks</h2>
+<p>The board is divided into five blocks &#8212; MCU, power, storage, human interface and expansion. Table 3-1 lists the key parts of each. The dashed boxes in the schematic are labelled, in order: ESP32-S31-WROOM-3, USB_FS, USB_HS, KEY, USER.RGB, SD, 2*10PIN+2*15PIN+2*3PIN and DCDC:3V3@1.5A.</p>
+
+<table class="keep">
+  <caption>Table 3-1&#160;&#160;Functional blocks and key components</caption>
+  <thead>
+    <tr><th style="width:18%">Block</th><th style="width:32%">Key components</th><th>Function</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>MCU</td><td>U3 ESP32-S31-WROOM-3</td><td>Module itself, supplied with 3.3 V on pins 3 and 4, reset on EN (pin 5); 99 pins including the EPAD</td></tr>
+    <tr><td>Power</td><td>D1, D2, U5, L1, R12&#8211;R14</td><td>Schottky OR-ing of both USB VBUS rails into +5 V; synchronous buck generates VCC_3V3 (1.5 A)</td></tr>
+    <tr><td>USB high-speed port</td><td>USB1, D3&#8211;D5, R1, R3</td><td>USB@HS, wired to module pins 40/41 (USB_DP / USB_DM); 5.1 K CC pull-downs</td></tr>
+    <tr><td>USB full-speed port</td><td>USB2, D6&#8211;D8, R2, R4</td><td>USB@FS, wired to module pins 42/43 (USB1P1_DN / USB1P1_DP); USB-Serial/JTAG</td></tr>
+    <tr><td>Storage</td><td>CARD1 TF-001B, C9, C10, R15&#8211;R19</td><td>4-bit SDIO microSD socket; data and clock lines pulled up to 3.3 V with 10 K</td></tr>
+    <tr><td>Buttons</td><td>SW1&#8211;SW3, R5&#8211;R7, D9&#8211;D11</td><td>BOOT / RESET / KEY, each with a 5.1 K pull-up</td></tr>
+    <tr><td>Indicators</td><td>U4 WS2812, Q1, R8, R9, R11</td><td>One addressable RGB LED (5 V supply) plus one red power LED</td></tr>
+    <tr><td>Expansion</td><td>H1, H2, H3</td><td>2&#215;10 and 2&#215;15 GPIO headers plus a 2&#215;3 UART download header</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-3-2">3.2 Power Tree</h2>
+<p>There are three supply nodes: USB VBUS (VBUS1 / VBUS2, 5 V), the intermediate +5 V rail, and the 3.3 V output rail VCC_3V3. VBUS from each port is fed into +5 V through Schottky diodes D1 and D2, so either port or both may be connected without back-feeding one supply into the other.</p>
+
+<table class="keep">
+  <caption>Table 3-2&#160;&#160;Power tree</caption>
+  <thead>
+    <tr><th style="width:30%">Input / source</th><th style="width:30%">Converter</th><th style="width:18%">Output rail</th><th>Loads</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>USB1 VBUS (VBUS1)</td><td>D1 Schottky diode</td><td class="mono">+5 V</td><td>&#8212;</td></tr>
+    <tr><td>USB2 VBUS (VBUS2)</td><td>D2 Schottky diode</td><td class="mono">+5 V</td><td>&#8212;</td></tr>
+    <tr><td>+5 V (including the 5 V pins of H2/H3)</td><td>U5 synchronous buck (1.5 A) + L1 2.2 &#181;H</td><td class="mono">VCC_3V3</td><td>Module 3V3, TF card VDD, all pull-ups</td></tr>
+    <tr><td>+5 V</td><td>Direct</td><td class="mono">+5 V</td><td>WS2812 VDD, 5 V pin of H2, 5 V pin of H3</td></tr>
+    <tr><td>VCC_3V3</td><td>Direct</td><td class="mono">VCC_3V3</td><td>3V3 pins of H2, button and SD pull-ups, power LED</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">Note: the anodes of D1 and D2 connect to their respective VBUS rails and the cathodes to +5 V, so feeding 5 V into the +5 V pin will not push current back into the USB connectors. Likewise, the 3V3 pins are outputs and must not be driven above 3.6 V.</p>
+
+<h1 id="section-4">4 Pin Definitions</h1>
+<p>The board has three headers, all dual-row with a 2.54 mm pitch. Pin 1 of each header is marked by a square pad and a silkscreen dot; the silkscreen omits the &#8220;IO&#8221; prefix (IO3 is printed as 3). &#8220;Pin&#8221; in the tables is the header pin number, identical to the H1/H2/H3 pin numbers in the schematic.</p>
+
+<h2 id="section-4-1">4.1 Header H1 (2&#215;10, GPIO)</h2>
+<p>H1 sits on the left edge of the board (the GPIO row of the silkscreen) and brings out IO0&#8211;IO19, 20 GPIO in total. Table 4-1 lists the pin order against the silkscreen. These pins are pure GPIO fan-out with no pull-up, pull-down or series component on the board.</p>
+
+<table class="keep">
+  <caption>Table 4-1&#160;&#160;H1 pin definition (2&#215;10)</caption>
+  <thead>
+    <tr><th class="c" style="width:14%">Pin</th><th style="width:36%">Signal</th><th class="c" style="width:14%">Pin</th><th>Signal</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td class="mono">IO3</td><td class="c">2</td><td class="mono">IO2</td></tr>
+    <tr><td class="c">3</td><td class="mono">IO1</td><td class="c">4</td><td class="mono">IO0</td></tr>
+    <tr><td class="c">5</td><td class="mono">IO5</td><td class="c">6</td><td class="mono">IO4</td></tr>
+    <tr><td class="c">7</td><td class="mono">IO7</td><td class="c">8</td><td class="mono">IO6</td></tr>
+    <tr><td class="c">9</td><td class="mono">IO9</td><td class="c">10</td><td class="mono">IO8</td></tr>
+    <tr><td class="c">11</td><td class="mono">IO11</td><td class="c">12</td><td class="mono">IO10</td></tr>
+    <tr><td class="c">13</td><td class="mono">IO13</td><td class="c">14</td><td class="mono">IO12</td></tr>
+    <tr><td class="c">15</td><td class="mono">IO15</td><td class="c">16</td><td class="mono">IO14</td></tr>
+    <tr><td class="c">17</td><td class="mono">IO17</td><td class="c">18</td><td class="mono">IO16</td></tr>
+    <tr><td class="c">19</td><td class="mono">IO19</td><td class="c">20</td><td class="mono">IO18</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">Note: all H1 pins are 3.3 V GPIO with no on-board circuitry. IO0 is not used as the BOOT button on this revision (BOOT is wired to IO61), but its strapping state still matters at boot &#8212; see Chapter 9.</p>
+
+<h2 id="section-4-2">4.2 Header H2 (2&#215;15, GPIO and Power)</h2>
+<p>H2 sits on the right edge. The first 22 pins bring out IO35&#8211;IO40 and IO42&#8211;IO57, 22 GPIO in total; the last 8 pins are power and ground (the &#8220;Power&#8221; section of the silkscreen). See Table 4-2.</p>
+
+<table class="keep">
+  <caption>Table 4-2&#160;&#160;H2 pin definition (2&#215;15)</caption>
+  <thead>
+    <tr><th class="c" style="width:14%">Pin</th><th style="width:36%">Signal</th><th class="c" style="width:14%">Pin</th><th>Signal</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td class="mono">IO57</td><td class="c">2</td><td class="mono">IO56</td></tr>
+    <tr><td class="c">3</td><td class="mono">IO55</td><td class="c">4</td><td class="mono">IO54</td></tr>
+    <tr><td class="c">5</td><td class="mono">IO53</td><td class="c">6</td><td class="mono">IO52</td></tr>
+    <tr><td class="c">7</td><td class="mono">IO51</td><td class="c">8</td><td class="mono">IO50</td></tr>
+    <tr><td class="c">9</td><td class="mono">IO49</td><td class="c">10</td><td class="mono">IO48</td></tr>
+    <tr><td class="c">11</td><td class="mono">IO47</td><td class="c">12</td><td class="mono">IO46</td></tr>
+    <tr><td class="c">13</td><td class="mono">IO45</td><td class="c">14</td><td class="mono">IO44</td></tr>
+    <tr><td class="c">15</td><td class="mono">IO43 (KEY)</td><td class="c">16</td><td class="mono">IO42 (RGB)</td></tr>
+    <tr><td class="c">17</td><td class="mono">IO40</td><td class="c">18</td><td class="mono">IO39</td></tr>
+    <tr><td class="c">19</td><td class="mono">IO38</td><td class="c">20</td><td class="mono">IO37</td></tr>
+    <tr><td class="c">21</td><td class="mono">IO36</td><td class="c">22</td><td class="mono">IO35</td></tr>
+    <tr><td class="c">23</td><td class="mono">3V3</td><td class="c">24</td><td class="mono">GND</td></tr>
+    <tr><td class="c">25</td><td class="mono">3V3</td><td class="c">26</td><td class="mono">GND</td></tr>
+    <tr><td class="c">27</td><td class="mono">5V</td><td class="c">28</td><td class="mono">GND</td></tr>
+    <tr><td class="c">29</td><td class="mono">5V</td><td class="c">30</td><td class="mono">GND</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">Note: 3V3 (pins 23 and 25) is the VCC_3V3 output node; 5V (pins 27 and 29) is the +5 V node and may be used as a supply input, isolated from USB by D1/D2. IO43 and IO42 carry the KEY button and the WS2812 driver on the board &#8212; check that load before repurposing them.</p>
+
+<h2 id="section-4-3">4.3 Header H3 (2&#215;3, UART Download)</h2>
+<p>H3 is located at the top-right corner (silkscreen &#8220;UART Download&#8221;). It connects an external USB-TTL adapter for flashing and log capture, and also exposes 5 V and UART0.</p>
+
+<table class="keep">
+  <caption>Table 4-3&#160;&#160;H3 pin definition (2&#215;3)</caption>
+  <thead>
+    <tr><th class="c" style="width:12%">Pin</th><th style="width:16%">Signal</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td class="mono">5V</td><td>+5 V rail; can source external loads or accept an external 5 V input</td></tr>
+    <tr><td class="c">2</td><td class="mono">GND</td><td>Ground</td></tr>
+    <tr><td class="c">3</td><td class="mono">EN</td><td>Module reset, active low; in parallel with SW2 (RESET)</td></tr>
+    <tr><td class="c">4</td><td class="mono">IO61</td><td>BOOT strapping pin, in parallel with SW1 (BOOT); pulling it low and resetting enters download mode</td></tr>
+    <tr><td class="c">5</td><td class="mono">RX0</td><td>UART0 RX (module pin 69); connect to the TX of the external adapter</td></tr>
+    <tr><td class="c">6</td><td class="mono">TX0</td><td>UART0 TX (module pin 68); connect to the RX of the external adapter</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">Note: H3 exposes signals only &#8212; there is no auto-download circuit (no DTR/RTS transistors). With a plain USB-TTL adapter, enter download mode by hand or use a programmer with auto-reset support.</p>
+
+<h2 id="section-4-4">4.4 Module U3 Pin Assignment</h2>
+<p>The ESP32-S31-WROOM-3 has 99 pins including the bottom EPAD. Table 4-4 lists how every functional pin is connected on this board; pins not listed are supply, ground or unused. In the &#8220;Board connection&#8221; column, H1-x / H2-x / H3-x means the signal goes to pin x of that header.</p>
+
+<table>
+  <caption>Table 4-4&#160;&#160;Module U3 pin assignment</caption>
+  <thead>
+    <tr><th class="c" style="width:14%">Module pin</th><th style="width:22%">Name</th><th>Board connection / note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1, 2</td><td class="mono">GND</td><td>Ground, common with the EPAD and all GND pins</td></tr>
+    <tr><td class="c">3, 4</td><td class="mono">3V3</td><td>VCC_3V3 input; C1 100 nF and C2 10 &#181;F placed close by</td></tr>
+    <tr><td class="c">5</td><td class="mono">EN</td><td>Reset; R6 5.1 K pull-up to 3.3 V, SW2 (RESET) pulls low; H3-3</td></tr>
+    <tr><td class="c">6</td><td class="mono">IO2</td><td>H1-2</td></tr>
+    <tr><td class="c">7</td><td class="mono">IO3</td><td>H1-1</td></tr>
+    <tr><td class="c">8</td><td class="mono">IO0</td><td>H1-4</td></tr>
+    <tr><td class="c">9</td><td class="mono">IO1</td><td>H1-3</td></tr>
+    <tr><td class="c">10</td><td class="mono">IO4</td><td>H1-6</td></tr>
+    <tr><td class="c">11</td><td class="mono">IO5</td><td>H1-5</td></tr>
+    <tr><td class="c">12</td><td class="mono">IO6</td><td>H1-8</td></tr>
+    <tr><td class="c">13</td><td class="mono">IO7</td><td>H1-7</td></tr>
+    <tr><td class="c">14</td><td class="mono">IO8</td><td>H1-10</td></tr>
+    <tr><td class="c">15</td><td class="mono">IO9</td><td>H1-9</td></tr>
+    <tr><td class="c">16</td><td class="mono">IO10</td><td>H1-12</td></tr>
+    <tr><td class="c">17</td><td class="mono">IO11</td><td>H1-11</td></tr>
+    <tr><td class="c">18</td><td class="mono">IO12</td><td>H1-14</td></tr>
+    <tr><td class="c">19</td><td class="mono">IO13</td><td>H1-13</td></tr>
+    <tr><td class="c">20</td><td class="mono">IO14</td><td>H1-16</td></tr>
+    <tr><td class="c">21</td><td class="mono">IO15</td><td>H1-15</td></tr>
+    <tr><td class="c">22</td><td class="mono">IO16</td><td>H1-18</td></tr>
+    <tr><td class="c">23</td><td class="mono">IO17</td><td>H1-17</td></tr>
+    <tr><td class="c">24</td><td class="mono">IO18</td><td>H1-20</td></tr>
+    <tr><td class="c">25</td><td class="mono">IO19</td><td>H1-19</td></tr>
+    <tr><td class="c">26</td><td class="mono">GND</td><td>Ground</td></tr>
+    <tr><td class="c">27</td><td class="mono">SD_D0</td><td>TF card DAT0 (socket pin 7); R16 10 K pull-up</td></tr>
+    <tr><td class="c">28</td><td class="mono">SD_D1</td><td>TF card DAT1 (socket pin 8); R17 10 K pull-up</td></tr>
+    <tr><td class="c">29</td><td class="mono">SD_D2</td><td>TF card DAT2 (socket pin 1); R18 10 K pull-up</td></tr>
+    <tr><td class="c">30</td><td class="mono">SD_D3</td><td>TF card CD/DAT3 (socket pin 2); R19 10 K pull-up</td></tr>
+    <tr><td class="c">31</td><td class="mono">SD_CLK</td><td>TF card CLK (socket pin 5); R15 10 K pull-up</td></tr>
+    <tr><td class="c">32</td><td class="mono">SD_CMD</td><td>TF card CMD (socket pin 3)</td></tr>
+    <tr><td class="c">33&#8211;39</td><td class="mono">NC1&#8211;NC7</td><td>Not connected (marked with an X in the schematic)</td></tr>
+    <tr><td class="c">40</td><td class="mono">USB_DP</td><td>USB1 (USB@HS) D+; D5 ESD protection</td></tr>
+    <tr><td class="c">41</td><td class="mono">USB_DM</td><td>USB1 (USB@HS) D&#8722;; D4 ESD protection</td></tr>
+    <tr><td class="c">42</td><td class="mono">USB1P1_DN</td><td>USB2 (USB@FS) D&#8722;; D7 ESD protection</td></tr>
+    <tr><td class="c">43</td><td class="mono">USB1P1_DP</td><td>USB2 (USB@FS) D+; D8 ESD protection</td></tr>
+    <tr><td class="c">44</td><td class="mono">IO35</td><td>H2-22</td></tr>
+    <tr><td class="c">45</td><td class="mono">IO36</td><td>H2-21</td></tr>
+    <tr><td class="c">46</td><td class="mono">IO37</td><td>H2-20</td></tr>
+    <tr><td class="c">47, 48</td><td class="mono">GND</td><td>Ground</td></tr>
+    <tr><td class="c">49</td><td class="mono">IO38</td><td>H2-19</td></tr>
+    <tr><td class="c">50</td><td class="mono">IO39</td><td>H2-18</td></tr>
+    <tr><td class="c">51</td><td class="mono">IO40</td><td>H2-17</td></tr>
+    <tr><td class="c">52</td><td class="mono">IO42</td><td>H2-16; drives WS2812 DI through the Q1 level shifter</td></tr>
+    <tr><td class="c">53</td><td class="mono">IO43</td><td>H2-15; KEY button, R7 5.1 K pull-up, C8 100 nF</td></tr>
+    <tr><td class="c">54</td><td class="mono">IO44</td><td>H2-14</td></tr>
+    <tr><td class="c">55</td><td class="mono">IO45</td><td>H2-13</td></tr>
+    <tr><td class="c">56</td><td class="mono">IO46</td><td>H2-12</td></tr>
+    <tr><td class="c">57</td><td class="mono">IO47</td><td>H2-11</td></tr>
+    <tr><td class="c">58</td><td class="mono">IO48</td><td>H2-10</td></tr>
+    <tr><td class="c">59</td><td class="mono">IO49</td><td>H2-9</td></tr>
+    <tr><td class="c">60</td><td class="mono">IO50</td><td>H2-8</td></tr>
+    <tr><td class="c">61</td><td class="mono">IO51</td><td>H2-7</td></tr>
+    <tr><td class="c">62</td><td class="mono">IO52</td><td>H2-6</td></tr>
+    <tr><td class="c">63</td><td class="mono">IO53</td><td>H2-5</td></tr>
+    <tr><td class="c">64</td><td class="mono">IO54</td><td>H2-4</td></tr>
+    <tr><td class="c">65</td><td class="mono">IO55</td><td>H2-3</td></tr>
+    <tr><td class="c">66</td><td class="mono">IO56</td><td>H2-2</td></tr>
+    <tr><td class="c">67</td><td class="mono">IO57</td><td>H2-1</td></tr>
+    <tr><td class="c">68</td><td class="mono">TX0</td><td>H3-6, UART0 TX</td></tr>
+    <tr><td class="c">69</td><td class="mono">RX0</td><td>H3-5, UART0 RX</td></tr>
+    <tr><td class="c">70</td><td class="mono">IO60</td><td>Not on any header; R10 10 K pull-up to 3.3 V and test point T1</td></tr>
+    <tr><td class="c">71</td><td class="mono">IO61</td><td>H3-4; pulled low by the BOOT button SW1, R5 5.1 K pull-up</td></tr>
+    <tr><td class="c">72</td><td class="mono">GND</td><td>Ground</td></tr>
+    <tr><td class="c">73&#8211;89</td><td class="mono">GND</td><td>Ground (top pad array)</td></tr>
+    <tr><td class="c">90</td><td class="mono">NC / ANT2</td><td>Not connected; this board uses the module PCB antenna, ANT2 is not routed</td></tr>
+    <tr><td class="c">91&#8211;94</td><td class="mono">GND</td><td>Ground</td></tr>
+    <tr><td class="c">95</td><td class="mono">EPAD</td><td>Bottom thermal pad, grounded</td></tr>
+    <tr><td class="c">96&#8211;99</td><td class="mono">GND</td><td>Ground</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-4-5">4.5 Signals Already in Use</h2>
+<p>The signals below are tied to fixed on-board circuitry. Evaluate the on-board load before reusing any of them as a general-purpose GPIO.</p>
+
+<table class="keep">
+  <caption>Table 4-5&#160;&#160;Signals already in use on the board</caption>
+  <thead>
+    <tr><th style="width:20%">Signal</th><th class="c" style="width:12%">Module pin</th><th style="width:30%">Board connection</th><th>Note before reuse</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">EN</td><td class="c">5</td><td>SW2, R6 5.1 K pull-up, C7 (NC)</td><td>Dedicated to reset; do not drive hard from outside</td></tr>
+    <tr><td class="mono">IO61</td><td class="c">71</td><td>SW1 (BOOT), R5 5.1 K pull-up, C6 (NC)</td><td>Strapping pin; its level at the reset edge selects the boot mode</td></tr>
+    <tr><td class="mono">IO43</td><td class="c">53</td><td>SW3 (KEY), R7 5.1 K pull-up, C8 100 nF</td><td>Safe as an input; as an output, a button press may disturb it</td></tr>
+    <tr><td class="mono">IO42</td><td class="c">52</td><td>Q1 level shifter &#8594; WS2812 DI, R8 10 K</td><td>Output carries WS2812 one-wire timing; other uses require removing the R9/Q1 network</td></tr>
+    <tr><td class="mono">IO60</td><td class="c">70</td><td>R10 10 K pull-up, test point T1</td><td>Not on a header; reachable only through the test point</td></tr>
+    <tr><td class="mono">USB_DP / USB_DM</td><td class="c">40 / 41</td><td>USB1 (USB@HS), D3&#8211;D5</td><td>High-speed differential pair; do not route it out as ordinary GPIO</td></tr>
+    <tr><td class="mono">USB1P1_DP / DN</td><td class="c">43 / 42</td><td>USB2 (USB@FS), D6&#8211;D8</td><td>Dedicated USB-Serial/JTAG port</td></tr>
+    <tr><td class="mono">SD_D0&#8211;D3 / CLK / CMD</td><td class="c">27&#8211;32</td><td>TF socket, R15&#8211;R19 pull-ups</td><td>Dedicated SDIO; not brought out to headers</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-5">5 Power System</h1>
+
+<h2 id="section-5-1">5.1 Supply Options</h2>
+<p>The board can be powered in three ways. First, through the Type-C receptacle of either USB@HS or USB@FS (recommended, with a 5 V / 1 A or stronger supply). Second, by feeding 5 V into the 5V pins of H2 (pins 27 and 29) or H3 (pin 1). Third, by feeding a regulated 3.3 V directly into the 3V3 pins of H2 (pins 23 and 25); in that case all 5 V sources must be removed so the buck output is not driven in parallel.</p>
+<p>CC1 and CC2 of both Type-C receptacles have 5.1 K pull-downs (R1/R3 and R2/R4), so the board presents itself as a USB-C sink (UFP). It can be powered from a PD charger or a PC over a C-to-C cable, but it does not source 5 V to external devices (there is no boost or 5 V output path).</p>
+
+<h2 id="section-5-2">5.2 3.3 V Buck Converter</h2>
+<p>The 3.3 V rail is generated by a synchronous buck converter built around U5. The input is filtered by C11 (10 &#181;F) and C16 (NC / 0.1 &#181;F); the EN pin is pulled up to +5 V through R12 (10 K) so the converter starts as soon as power is applied. The power inductor L1 is 2.2 &#181;H.</p>
+<p>The output voltage is set by the feedback divider R13 (680 K) and R14 (150 K), with C12 (100 pF) as feed-forward capacitor to improve transient response. With V<sub>FB</sub> = 0.6 V the output is approximately 3.32 V, inside the module&#8217;s recommended 3.0&#8211;3.6 V supply range.</p>
+
+<table class="keep">
+  <caption>Table 5-1&#160;&#160;Key parameters of the buck converter</caption>
+  <thead>
+    <tr><th style="width:28%">Parameter</th><th style="width:30%">Value</th><th>Note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Input voltage</td><td>+5 V</td><td>From USB VBUS or an external 5 V supply</td></tr>
+    <tr><td>Output current</td><td>1.5 A maximum</td><td>Limited by U5</td></tr>
+    <tr><td>Feedback divider</td><td>R13 680 K / R14 150 K</td><td>V<sub>OUT</sub> = V<sub>FB</sub> &#215; (1 + R13/R14)</td></tr>
+    <tr><td>Output voltage</td><td>&#8776; 3.32 V (V<sub>FB</sub> = 0.6 V)</td><td>Measured value depends on resistor tolerance and load</td></tr>
+    <tr><td>Output capacitors</td><td>22 &#181;F &#215;2 + 0.1 &#181;F + 100 pF</td><td>C14, C15, C13, C12</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-5-3">5.3 Decoupling and Power Indicator</h2>
+<p>The module supply pins (3 and 4) are decoupled by C1 (100 nF, 0402) and C2 (10 &#181;F, 0603) placed close to the pins, providing both high-frequency and bulk decoupling. Each USB VBUS rail has a 10 &#181;F capacitor (C3, C4); the TF card VDD has C9 (10 &#181;F) and C10 (0.1 &#181;F); the WS2812 VDD has C5 (100 nF).</p>
+<p>A red 0603 LED indicates power: its anode connects to VCC_3V3 through R11 (5.1 K) and its cathode to ground, so it lights whenever the 3.3 V rail is up.</p>
+
+<h1 id="section-6">6 On-board Peripherals</h1>
+
+<h2 id="section-6-1">6.1 USB Interfaces</h2>
+<p>The board has two USB Type-C receptacles (16-pin, without USB 3.x high-speed pairs), one for each of the chip&#8217;s USB controllers. Both have 5.1 K pull-downs on CC1/CC2 only, and both VBUS rails are OR-ed into +5 V through Schottky diodes.</p>
+
+<table class="keep">
+  <caption>Table 6-1&#160;&#160;USB interface definition</caption>
+  <thead>
+    <tr><th style="width:14%">Port</th><th style="width:12%">Designator</th><th style="width:26%">Chip signal (pin)</th><th>Function and on-board circuit</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="mono">USB@HS</td><td class="c">USB1</td><td class="mono">USB_DP (40)<br>USB_DM (41)</td><td>USB OTG 2.0 High-Speed port; CC pull-downs R1/R3 5.1 K; ESD arrays D3, D4, D5; VBUS1 feeds +5 V through D1</td></tr>
+    <tr><td class="mono">USB@FS</td><td class="c">USB2</td><td class="mono">USB1P1_DP (43)<br>USB1P1_DN (42)</td><td>USB-Serial/JTAG port, used for flashing and log capture; CC pull-downs R2/R4 5.1 K; ESD arrays D6, D7, D8; VBUS2 feeds +5 V through D2</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">Note: both receptacles are 16-pin simplified Type-C parts and support USB 2.0 speeds only.</p>
+
+<h2 id="section-6-2">6.2 microSD (TF) Card Interface</h2>
+<p>The TF socket is a TF-001B, connected in 4-bit mode to the module&#8217;s dedicated SDIO signals and supplied from VCC_3V3. All data and clock lines have 10 K pull-ups to 3.3 V. The SHIELD and SW (card-detect) pins of the socket are tied directly to ground on this board.</p>
+
+<table class="keep">
+  <caption>Table 6-2&#160;&#160;TF socket pin definition</caption>
+  <thead>
+    <tr><th class="c" style="width:14%">Socket pin</th><th style="width:18%">Socket signal</th><th style="width:28%">Net / module pin</th><th>Note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td class="mono">DAT2</td><td class="mono">SD_D2 / 29</td><td>R18 10 K pull-up</td></tr>
+    <tr><td class="c">2</td><td class="mono">CD/DAT3</td><td class="mono">SD_D3 / 30</td><td>R19 10 K pull-up</td></tr>
+    <tr><td class="c">3</td><td class="mono">CMD</td><td class="mono">SD_CMD / 32</td><td>Command line</td></tr>
+    <tr><td class="c">4</td><td class="mono">VDD</td><td class="mono">VCC_3V3</td><td>Decoupled by C9 10 &#181;F and C10 0.1 &#181;F</td></tr>
+    <tr><td class="c">5</td><td class="mono">CLK</td><td class="mono">SD_CLK / 31</td><td>R15 10 K pull-up</td></tr>
+    <tr><td class="c">6</td><td class="mono">VSS</td><td class="mono">GND</td><td>Ground</td></tr>
+    <tr><td class="c">7</td><td class="mono">DAT0</td><td class="mono">SD_D0 / 27</td><td>R16 10 K pull-up</td></tr>
+    <tr><td class="c">8</td><td class="mono">DAT1</td><td class="mono">SD_D1 / 28</td><td>R17 10 K pull-up</td></tr>
+    <tr><td class="c">9, 10</td><td class="mono">SHIELD</td><td class="mono">GND</td><td>Metal shell grounded</td></tr>
+    <tr><td class="c">11, 12</td><td class="mono">SW</td><td class="mono">GND</td><td>Card-detect switch grounded (not wired to a GPIO)</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">Note: because the SW pin is grounded, firmware cannot detect card insertion through the socket. Hot-plug detection requires a board modification.</p>
+
+<h2 id="section-6-3">6.3 Buttons</h2>
+<p>Three tactile buttons sit along the lower left edge, top to bottom: BOOT, RESET and KEY (silkscreen BOOT / RESET / KEY@IO43). All three short the signal to ground and rely on a pull-up, each with a clamp diode and a small capacitor for noise immunity.</p>
+
+<table class="keep">
+  <caption>Table 6-3&#160;&#160;Button definition</caption>
+  <thead>
+    <tr><th style="width:12%">Designator</th><th style="width:16%">Silkscreen</th><th style="width:18%">Signal</th><th style="width:16%">Pull-up</th><th style="width:18%">Capacitor</th><th>Function</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">SW1</td><td class="mono">BOOT</td><td class="mono">IO61 (71)</td><td>R5 5.1 K</td><td>C6 NC/100 nF</td><td>Hold and reset to enter download mode</td></tr>
+    <tr><td class="c">SW2</td><td class="mono">RESET</td><td class="mono">EN (5)</td><td>R6 5.1 K</td><td>C7 NC/100 nF</td><td>Resets the module (active low)</td></tr>
+    <tr><td class="c">SW3</td><td class="mono">KEY@IO43</td><td class="mono">IO43 (53)</td><td>R7 5.1 K</td><td>C8 100 nF</td><td>User-defined button</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">Note: the BOOT and RESET capacitors are not fitted by default (NC); the KEY button has 100 nF fitted, giving an RC time constant of roughly 0.5 ms on press and release.</p>
+
+<h2 id="section-6-4">6.4 RGB Indicator</h2>
+<p>A WS2812 (U4) provides the addressable RGB indicator. Its VDD connects to +5 V with C5 (100 nF) for decoupling, GND to ground, and the DO pin is left unconnected. The DI input is driven from IO42 through a driver / level-shifting stage formed by Q1 and its bias resistors (R8 10 K, R9 5.1 K), which accommodates the higher operating voltage of the WS2812.</p>
+<p>Because the WS2812 runs from +5 V, it stays dark when the board is powered only through the 3V3 pins. IO42 still toggles normally in that case, but it drives an unpowered load.</p>
+
+<table class="keep">
+  <caption>Table 6-4&#160;&#160;WS2812 pin connections</caption>
+  <thead>
+    <tr><th class="c" style="width:12%">Pin</th><th style="width:18%">Name</th><th>Connection</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td class="mono">GND</td><td>Ground</td></tr>
+    <tr><td class="c">2</td><td class="mono">DI</td><td>IO42 through Q1 level shifter, R9 5.1 K bias</td></tr>
+    <tr><td class="c">3</td><td class="mono">VDD</td><td>+5 V, decoupled by C5 100 nF</td></tr>
+    <tr><td class="c">4</td><td class="mono">DO</td><td>Not connected (NC)</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-7">7 Electrical Characteristics</h1>
+
+<h2 id="section-7-1">7.1 Operating Conditions and Limits</h2>
+<p>The table below lists the supply and environmental conditions to observe during normal use. Absolute maximum ratings of the chip and module are defined by Espressif and must never be exceeded.</p>
+
+<table class="keep">
+  <caption>Table 7-1&#160;&#160;Operating conditions</caption>
+  <thead>
+    <tr><th style="width:28%">Item</th><th class="c" style="width:12%">Min</th><th class="c" style="width:12%">Typ</th><th class="c" style="width:12%">Max</th><th>Unit / note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>USB input voltage</td><td class="c">4.75</td><td class="c">5.0</td><td class="c">5.25</td><td>V, per USB 2.0 supply specification</td></tr>
+    <tr><td>+5 V pin input voltage</td><td class="c">4.75</td><td class="c">5.0</td><td class="c">5.5</td><td>V, via the 5V pins of H2/H3</td></tr>
+    <tr><td>3V3 pin input voltage</td><td class="c">3.0</td><td class="c">3.3</td><td class="c">3.6</td><td>V, all 5 V inputs must be removed</td></tr>
+    <tr><td>Module supply voltage</td><td class="c">3.0</td><td class="c">3.3</td><td class="c">3.6</td><td>V, ESP32-S31 recommended range</td></tr>
+    <tr><td>Operating ambient temperature</td><td class="c">&#8722;40</td><td class="c">25</td><td class="c">85</td><td>&#176;C, module specification</td></tr>
+    <tr><td>Storage temperature</td><td class="c">&#8722;40</td><td class="c">25</td><td class="c">85</td><td>&#176;C, dry environment recommended</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-7-2">7.2 Power Characteristics</h2>
+
+<table class="keep">
+  <caption>Table 7-2&#160;&#160;Power characteristics (design values)</caption>
+  <thead>
+    <tr><th style="width:32%">Parameter</th><th style="width:26%">Typical value</th><th>Note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>3.3 V output current</td><td>&#8804; 1.5 A</td><td>U5 rating; in practice limited by the 5 V source and thermal conditions</td></tr>
+    <tr><td>3.3 V output voltage</td><td>&#8776; 3.32 V</td><td>Set by R13/R14 with V<sub>FB</sub> = 0.6 V</td></tr>
+    <tr><td>VBUS OR-ing drop</td><td>&#8776; 0.3 V</td><td>Forward drop of D1/D2, varies with current</td></tr>
+    <tr><td>Power LED current</td><td>&lt; 1 mA</td><td>R11 5.1 K limits a red 0603 LED</td></tr>
+    <tr><td>WS2812 supply</td><td>+5 V</td><td>Single LED, tens of mA at full brightness</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-7-3">7.3 Interface Levels and Drive Capability</h2>
+<p>All GPIOs are 3.3 V level and are not 5 V tolerant; do not connect 5 V logic directly (the WS2812 data line is already handled on the board).</p>
+<p>Continuous source/sink current per pin, total current and the ADC input range are determined by the ESP32-S31 itself. Consult the chip datasheet &#8212; this manual is not sufficient for designing worst-case circuits.</p>
+<p>The USB differential pairs (USB_DP/USB_DM and USB1P1_DP/DN) should be routed with 90 &#937; differential impedance and should not be brought out over long header wires.</p>
+<p>The SDIO signals (SD_D0&#8211;D3, CLK, CMD) are 3.3 V level and are already pulled up close to the module; do not add large capacitors when connecting them externally.</p>
+
+<h1 id="section-8">8 Mechanical Dimensions and Connector Layout</h1>
+<p>The board uses a rectangular PCB. The module sits at one end with the PCB antenna facing outwards, and the two USB Type-C receptacles are at the opposite end. H1 is on the left edge, H2 and H3 on the right edge, and the three buttons are at the lower left. Keep metal parts away from the area directly below and in front of the antenna, including the part of the module that overhangs the board.</p>
+
+<table class="keep">
+  <caption>Table 8-1&#160;&#160;Mechanical parameters</caption>
+  <thead>
+    <tr><th style="width:30%">Item</th><th style="width:28%">Value</th><th>Note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Module dimensions</td><td>22.0 &#215; 30.0 &#215; 3.5 mm</td><td>ESP32-S31-WROOM-3 official specification, shield included</td></tr>
+    <tr><td>Board dimensions</td><td>&#8776; 40 &#215; 55.7 mm</td><td></td></tr>
+    <tr><td>PCB thickness</td><td>1.6 mm (typical)</td><td>Standard FR-4, double-sided or multilayer</td></tr>
+    <tr><td>Header pitch</td><td>2.54 mm</td><td>H1 2&#215;10, H2 2&#215;15, H3 2&#215;3, all dual row</td></tr>
+    <tr><td>Connector location</td><td>2 &#215; USB-C at one end</td><td>Silkscreen USB@HS (left) and USB@FS (right)</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-9">9 Usage</h1>
+
+<h2 id="section-9-1">9.1 Power-up and Reset</h2>
+<p>After connecting a USB-C cable, the red power LED lights, the 3.3 V rail comes up, and the module EN pin is pulled high through R6, so the chip starts. Pressing RESET (SW2) pulls EN low and resets the module; releasing it restarts the chip. If the LED does not light after power-up, check the USB cable and the 5 V source first, then measure the voltage on the 3V3 pins.</p>
+
+<h2 id="section-9-2">9.2 Firmware Download</h2>
+<p><strong>Method 1 (recommended)</strong>: use the USB@FS port (silkscreen USB@FS), which is the chip&#8217;s built-in USB Serial/JTAG controller. Once connected to a PC it enumerates as a serial port, so firmware can be flashed and logs viewed without touching any button &#8212; select the &#8220;USB Serial/JTAG&#8221; download method in ESP-IDF.</p>
+<p><strong>Method 2</strong>: use the USB@HS port together with the chip&#8217;s USB OTG controller (the board must already run firmware that supports USB download, or be started in ROM download mode).</p>
+<p><strong>Method 3</strong>: connect a 3.3 V USB-TTL adapter to H3 &#8212; external 5V to H3-1, GND to H3-2, adapter TX to H3-5 (RX0) and adapter RX to H3-6 (TX0). Enter download mode manually: hold BOOT (SW1), press and release RESET (SW2), then release BOOT, and start the download from the tool.</p>
+
+<h2 id="section-9-3">9.3 Precautions</h2>
+<p class="callout"><strong>Supply safety</strong>: never feed an external supply into the 3V3 pins while USB or the 5V pins are connected. 3V3 is the output of the on-board buck converter, and back-feeding it can destroy the power stage.</p>
+<ul>
+  <li>The BOOT button is wired to <strong>IO61</strong>, not IO0. Download scripts written for ESP32-S3 boards (which toggle IO0/EN) will not enter download mode here.</li>
+  <li>IO43 carries the KEY button and a 100 nF capacitor. Evaluate that RC load and the risk of accidental button presses before using it for high-speed output or precision analog functions.</li>
+  <li>IO42 drives the on-board WS2812 stage; its waveform is shaped by Q1 and R9 and is not suitable for high-speed buses.</li>
+  <li>Do not place copper, batteries or metal parts under or next to the module antenna area, including the overhanging part, or RF performance will degrade noticeably.</li>
+  <li>This is a 3.3 V system. Every external module must match that level; use level shifters where necessary.</li>
+  <li>Observe ESD precautions when handling the board and avoid touching the module pins or the inside of the USB receptacles.</li>
+</ul>
+
+<h1 id="section-10">Appendix A References and Revision History</h1>
+
+<h2 id="section-10-1">A.1 References</h2>
+<p>The following Espressif documents are archived with this manual under <span class="mono">Doc/Datasheets/</span>; English editions are in its <span class="mono">en/</span> subfolder.</p>
+
+<table class="keep">
+  <caption>Table A-1&#160;&#160;Official documents supplied with this manual</caption>
+  <thead>
+    <tr><th style="width:46%">Document</th><th class="c" style="width:16%">Version</th><th>Scope</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>ESP32-S31 Series Datasheet</td><td class="c">v0.6</td><td>Chip pins, electrical characteristics, power and package</td></tr>
+    <tr><td>ESP32-S31 Technical Reference Manual</td><td class="c">v0.2</td><td>Peripheral architecture, functional description and registers</td></tr>
+    <tr><td>ESP32-S31 Hardware Design Guidelines</td><td class="c">master</td><td>Schematic checklist and PCB layout rules</td></tr>
+    <tr><td>ESP32-S31-WROOM-3 Module Datasheet</td><td class="c">v0.7</td><td>Module pins, RF performance and dimensions</td></tr>
+    <tr><td>ESP32-S31 Chip Errata</td><td class="c">v0.2</td><td>Known silicon issues and workarounds</td></tr>
+  </tbody>
+</table>
+<p class="tbl-note">Note: the latest versions are always available from the Espressif document download page (espressif.com/zh-hans/support/download/documents). The schematic is <span class="mono">Hardware/SCH_ESP32S31-A.pdf</span> (V1.0). The ESP-IDF programming guide for ESP32-S31 is currently published online only, with no offline PDF: <span class="mono">docs.espressif.com/projects/esp-idf/en/latest/esp32s31/</span>.</p>
+
+<h2 id="section-10-2">A.2 Revision History</h2>
+
+<table class="keep">
+  <caption>Table A-2&#160;&#160;Revision history</caption>
+  <thead>
+    <tr><th class="c" style="width:14%">Revision</th><th class="c" style="width:20%">Date</th><th style="width:26%">Changes</th><th>Prepared by</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">Rev. 1.0</td><td class="c">2026-11-25</td><td>First release, based on schematic V1.0</td><td>WeAct Studio</td></tr>
+    <tr><td class="c">Rev. 1.0 EN</td><td class="c">2026-12-05</td><td>English edition, translated from the Chinese Rev. 1.0</td><td>WeAct Studio</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-10-3">A.3 Disclaimer</h2>
+<p class="end-note">This manual describes the hardware composition and interface definitions of the ESP32-S31-A core board. Pin numbers, net names and component designators are taken from schematic SCH_ESP32S31-A (V1.0). For electrical limits, RF specifications and protocol capabilities of the chip and module, always refer to the latest official Espressif datasheets. Products are continuously improved and hardware or documentation may change without prior notice; obtain the latest documentation and verify on real hardware before committing to volume production.</p>
+
+</section>
+</body>
+</html>

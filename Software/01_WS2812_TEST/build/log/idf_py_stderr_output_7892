@@ -1,0 +1,1 @@
+Command: cmake -G Ninja -B G:\WeAct_Git\git优化前\WeActStudio.ESP32S31-A\Software\WS2812_TEST\build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe -DESP_PLATFORM=1 -DIDF_TARGET=esp32s31 -DCCACHE_ENABLE=True G:\WeAct_Git\git优化前\WeActStudio.ESP32S31-A\Software\WS2812_TEST

@@ -1,0 +1,15 @@
+# WeAct Studio Official Link
+# taobao: weactstudio.taobao.com
+# aliexpress: weactstudio.aliexpress.com
+# github: github.com/WeActStudio
+# gitee: gitee.com/WeAct-TC
+# blog: www.weact-tc.cn
+
+# 支持长文件名（默认 8.3 短名，日志里文件名会被截断）
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+
+# 板载 Flash 是 16MB，默认 2MB 会让镜像头写错、
+# 且只能用到前 2MB 分区空间
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"

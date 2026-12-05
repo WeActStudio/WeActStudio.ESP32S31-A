@@ -1,6 +1,0 @@
-Command: C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe -m esptool --chip esp32s31 merge-bin -o merged-binary.bin -f raw @flash_args
-esptool --chip esp32s31 merge-bin -o merged-binary.bin -f raw --flash-mode dio --flash-freq 80m --flash-size 16MB 0x2000 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0x10000 sd_test.bin
-esptool v5.7.0
-HINT: Consider using --format hex to avoid flashing unused 0xFF padding between input regions.
-SHA digest in image updated.
-Wrote 0x51d90 bytes to file 'merged-binary.bin', ready to flash to offset 0x0.

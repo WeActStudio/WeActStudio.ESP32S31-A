@@ -1,6 +1,0 @@
-"-specs=G:/WeAct_Git/git_AiOld/WeActStudio.ESP32S31-A/Software/TEST_DEMO/build/bootloader/specs/picolibc.specs"
--D__PICOLIBC_ERRNO_FUNCTION=__errno
--mno-cm-popret
--mabi=ilp32f
--march=rv32imafcb_zicsr_zifencei_zaamo_zalrsc_zcb_zcmp_zcmt_xesploop_xespv
--mtune=esp-base

@@ -1,1 +1,0 @@
-Command: C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe -m esptool --chip esp32s31 merge-bin -o merged-binary.bin -f raw @flash_args
